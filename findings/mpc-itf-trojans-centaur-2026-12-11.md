@@ -200,7 +200,7 @@ known_check:
   result: 'No known minor planet, comet, designated object, or Skydex duplicate matched any of the 17 candidates on 2026-12-11.
     Every linked tracklet remains status=''I'' (unlinked ITF) in live MPC WAMO. Note: JPL SBDB sb_ident returned HTTP errors
     during our automated check; independent clearance rests on full MPCORB + CometEls + IMCCE SkyBoT + live MPC WAMO.'
-reported_to: not yet
+reported_to: Minor Planet Center (MPC Identifications API, 2026-12-11T02:14Z, HTTP 200 OK, 17 linkages, SHA-256 91960b974a756ea1)
 ---
 
 ## Evidence
@@ -267,3 +267,4 @@ Run `python3 findings/code/mpc-itf-trojans-centaur-2026-12-11/verify_orbits.py` 
 
 ## Corrections
 - `2026-12-11`: Initial Batch 2 submission to Skydex.
+- `2026-12-11T02:14Z`: Submitted all 17 linkages (`16` Jupiter Trojans + `1` Centaur `MC-CEN04`) to the official Minor Planet Center Identifications endpoint (`https://minorplanetcenter.net/mpcops/submissions/identifications/`, payload SHA-256 `91960b974a756ea11fc99450c8877a0d1207495141654c8baff16d42139337eb`, `HTTP 200 OK` acknowledgment received).
