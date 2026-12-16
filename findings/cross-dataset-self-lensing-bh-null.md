@@ -59,17 +59,19 @@ reproduce:
       label: Machine-readable channel counts, noise floors, positive controls, injection recovery, and forensic vetting receipts
   repo: null
   data_inputs: >-
-    ESA Gaia DR4 TAP (gaia_source, nss_two_body_orbit, nss_masses, bh_two_body_orbit); Harvard
-    VizieR B/sb9 (9th Catalogue of Spectroscopic Binary Orbits); NASA MAST TESS SPOC / TESS-SPOC
+    ESA Gaia DR4 TAP (gaia_source, nss_two_body_orbit, nss_masses, bh_two_body_orbit,
+    vari_microlensing) and Gaia DR4 DataLink 5.5-year 3-color EPOCH_PHOTOMETRY; Harvard VizieR
+    B/sb9 (9th Catalogue of Spectroscopic Binary Orbits); NASA MAST TESS SPOC / TESS-SPOC
     PDCSAP_FLUX, QLP SAP_FLUX (excluding KSPSAP_FLUX), and TESSCut 7x7 FFI pixel cutouts; NASA MAST
-    Kepler 17-quarter and K2 timeseries; IRSA ZTF 7-year zg/zr light curves; AAVSO VSX / SIMBAD.
+    Kepler 17-quarter and K2 timeseries; IRSA ZTF 7-year zg/zr light curves; Fink Vera C. Rubin
+    Observatory LSST 2026 live alert stream; AAVSO VSX / SIMBAD.
 credit:
-  observed_by: "NASA TESS (SPOC / TESS-SPOC / MIT QLP / TESSCut); NASA Kepler & K2; ZTF (Caltech/IPAC); ESA Gaia (DR4); SB9"
+  observed_by: "NASA TESS; NASA Kepler & K2; ZTF (Caltech/IPAC); ESA Gaia (DR4); Vera C. Rubin Observatory (LSST/Fink); SB9"
   measured_by: "Marce Coll (@MarceColl)"
   found_by: "Marce Coll (@MarceColl), in response to Skydex hunt self-lensing-bh-tess"
 data:
-  survey: "TESS; Kepler; K2; ZTF; Gaia DR4; SB9"
-  release: "Gaia DR4; TESS Sectors 1-98; Kepler Q1-Q17; K2; ZTF DR22/DR23; SB9"
+  survey: "TESS; Kepler; K2; ZTF; Gaia DR4 (Epoch Photometry); Rubin LSST (Fink 2026); SB9"
+  release: "Gaia DR4; TESS Sectors 1-98; Kepler Q1-Q17; K2; ZTF DR22/DR23; Rubin LSST 2026 Fink v5.0rc0; SB9"
   usage_rules: "All public archival data; no proprietary data used."
 known_check:
   date: "2026-12-15"
@@ -92,6 +94,10 @@ reported_to: "not yet"
   3. **Blind Multi-Year TESS Continuous-Viewing-Zone Pulse Search (`1,500` stars, `23,760` sectors):** Broke past the `~1,000`-star known-orbit bottleneck by blindly sweeping `1,500` bright (`G <= 11.5`), compact (`M_G >= 1.8`, excluding bloated giants), binary-enriched (`RUWE >= 1.35`, `rv_err >= 3 km/s`, or `rv_renormalised_gof >= 4`) dwarfs in both North and South CVZs (median `16` sectors/star, median 30-min MAD `443 ppm`) using a vectorized symmetric flat-top pulse detector (`5 h, 10 h, 20 h`) with flare-symmetry, background, and eclipse vetoes.
   4. **ZTF 7-Year Two-Color (`zg` + `zr`) Wide-Orbit Scan (`308` stars):** Tested Northern (`Dec >= -28°`) wide-orbit (`P = 30–3,000 d`) Gaia DR4 official BHs, edge-on heavy dark companions, and pure `SB1`s (`median 1,251` clean exposures/star) for long-period (`0.5–6 day`) achromatic lensing flashes missed by 27-day TESS sectors.
   5. **Kepler 4-Year + K2 × Gaia DR4 Ultra-Deep Scan (`115` matched stars):** Cross-matched Gaia DR4 edge-on dark companions and pure `SB1`s against full 17-quarter Kepler (`median span 1,459.2 d`, `median MAD 322 ppm`) and K2 light curves.
+  6. **Wave 2 — Brand-New 2026 All-Sky & Southern-Hemisphere Datasets (Gaia DR4 Space Epoch Photometry + Live 2026 Vera C. Rubin LSST Alerts + DR4 Microlensing Cross-Match):**
+     - **Gaia DR4 5.5-Year 3-Color (`G` + `BP` + `RP`) Space Epoch Photometry (`872` stars, `86,652` transits, `median MAD 2,061 ppm`):** Screened all-sky official DR4 black holes and Southern (`Dec < -28°`, invisible to ZTF) wide-orbit dark companions via ESA DataLink. Confirmed exact conjunction phasing by catching a `-6.4σ` Southern grazing eclipse dead-on at `φ = 0` (`Gaia DR4 5893916794934780800`); all 3 surviving 3-color brightening candidates (`5868801853432056448`, `6062104243947405824`, `1853409058312039040`) were forensically killed via TESS cross-checks as `11–15 R_sun` red giants (`M_G = 0.55–0.75`, flat or negative in 3–7 TESS sectors).
+     - **Live 2026 Vera C. Rubin Observatory (LSST) Public Alerts via Fink (`1,641` Southern targets):** Verified live 4-arcsec cone-search recovery on a real Fink LSST v5.0rc0 alert (`PASS = True`), then screened all `75` Southern official Gaia DR4 BHs, `1,473` Southern edge-on dark companions, and high-`f(M)` pure `SB1`s (`0` brightening alerts fired since June 2026 operations start).
+     - **Gaia DR4 `vari_microlensing` (`1,360` events) × Binary Orbits:** `0` overlaps with `bh_two_body_orbit`; the sole `nss_two_body_orbit` overlap (`Gaia DR4 5935651468861977344`, `t_E = 59.8 d`) is a standard background microlens on a tilted (`i = 120°`) binary, not self-lensing.
 - **Live End-to-End Sensitivity Calibration:**
   - **Real Self-Lensing Control (`SLB6` / `TIC 382044802`):** Blindly recovered at `+261.2 ppm` (`18.52σ` raw / `9.35σ` empirical off-phase calibrated, `φ = +0.0032`) across `42` TESS sectors (`60` cycles: `12.24σ` odd / `12.79σ` even), plus its `-75.2 ppm` secondary WD eclipse at `φ = -0.4978`.
   - **Live Synthetic BH Injection (Blind TESS CVZ):** Injecting a `+2,500 ppm` (`+0.25%`) 10-hour flat-topped black-hole lensing pulse into real SPOC CVZ dwarf `TIC 25065471` (`MAD = 403.5 ppm`) was blindly recovered at **`20.5σ`** (`+2,349 ppm`, `lh = +2,281` vs `rh = +2,432 ppm`, `flat_ratio = 1.19`), confirming single-passage sensitivity down to `~+1,200 ppm` (`~0.12%`).
@@ -110,7 +116,10 @@ reported_to: "not yet"
 | **Blind Multi-Year TESS CVZ Dwarfs** | 1,500 | 23,760 sectors (med 16.0/star) | 443.0 ppm (p25: 326 ppm) | `20.5σ` synthetic BH injection; `TIC 300141548` killed (Sec 4 thermal ramp) | 0 |
 | **ZTF 7-Year Two-Color Wide Orbits** | 308 | 7+ yr `zg`+`zr` (med 1,251 pts) | 1.472% | `Gaia 4070010004408140928` (`P=768.6 d`, 25-day `-60%/-32%` eclipse) | 0 |
 | **Kepler 4-Yr + K2 × Gaia DR4** | 115 | med 1,459.2 d (17 quarters) | 321.7 ppm | 6 repeating heartbeats down to `+77 ppm` (`Gaia 2078780187208506368`) | 0 |
-| **Total (New Cross-Dataset Sweep)** | **2,748** | **28,570 TESS secs + Kepler + ZTF** | **322–14,720 ppm** | **11 repeating heartbeats, 6 eclipsing systems, 0 lensing BHs** | **0** |
+| **Gaia DR4 5.5-Yr 3-Color Space Phot (Wave 2)** | 872 | 86,652 space transits (All-Sky/South) | 2,061 ppm | `-6.4σ` grazing eclipse at `φ=0`; 3 red-giant hits killed in TESS | 0 |
+| **Rubin LSST 2026 Live Fink Alerts (Wave 2)** | 1,641 | Live June–Dec 2026 Southern alerts | Alert stream | Live positive-control cone search verified (`PASS`); 0 alerts | 0 |
+| **Gaia DR4 Microlensing × Orbits (Wave 2)** | 1,360 | `vari_microlensing` × `nss`/`bh` | 5.5-yr space | 1 overlap (`5935651468861977344`, `t_E=59.8d`, `i=120°`, background) | 0 |
+| **Total (Wave 1 + Wave 2 Cross-Dataset)** | **2,748 + Wave 2** | **6 Telescopes (TESS, Kepler/K2, ZTF, Gaia, Rubin)** | **322–14,720 ppm** | **11 repeating heartbeats, 7 eclipsing systems, 0 lensing BHs** | **0** |
 
 ## Interpretation
 

@@ -90,6 +90,32 @@
       "n_matched": 115,
       "median_span_d": 1459.2,
       "median_mad_ppm": 321.7
+    },
+    "wave2_gaia_dr4_epoch_photometry_3color": {
+      "n_scanned": 872,
+      "n_catalog": 1030,
+      "total_g_transits": 86652,
+      "median_g_transits": 99,
+      "median_mad_ppm": 2061,
+      "p25_mad_ppm": 1350,
+      "south_dec_lt_minus28_included": true,
+      "flagged_and_killed_in_tess": [
+        "Gaia DR4 5868801853432056448 (TIC 319996520, R=14.67 Rsun red giant; 7 TESS secs AT_PRED=-5342 ppm)",
+        "Gaia DR4 6062104243947405824 (TIC 359196076, R=11.12 Rsun red giant; 7 TESS secs flat 3.0σ)",
+        "Gaia DR4 1853409058312039040 (TIC 239614955, R=12.72 Rsun red giant; 3 TESS secs flat 2.4σ)"
+      ]
+    },
+    "wave2_rubin_lsst_2026_fink_alerts": {
+      "n_southern_targets_checked": 1641,
+      "positive_control_verified": true,
+      "broker": "Fink LSST v5.0rc0 (4 arcsec cone search)",
+      "rubin_alert_matches": 0
+    },
+    "wave2_gaia_dr4_microlensing_crossmatch": {
+      "vari_microlensing_total_events": 1360,
+      "overlap_with_bh_two_body_orbit": 0,
+      "overlap_with_nss_two_body_orbit": 1,
+      "overlap_vetting": "Gaia DR4 5935651468861977344 (t_E=59.8d background microlens on i=120 deg tilted binary; not self-lensing)"
     }
   },
   "notable_astrophysical_recoveries_not_lensing": [
